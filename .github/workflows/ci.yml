@@ -13,3 +13,10 @@ jobs:
           java-version: 21
           cache: maven
       - run: ./mvnw -B -ntp verify
+      - name: Summarise failed tests
+        if: failure()
+        run: |
+          grep -l -E '<(failure|error)[ >]' */target/surefire-reports/*.xml | while read -r f; do
+            msg=$(grep -A6 -E '<(failure|error)[ >]|Caused by' "$f" | head -c 1500 | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=${f##*/}::$msg"
+          done
