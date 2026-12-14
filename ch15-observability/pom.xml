@@ -11,7 +11,7 @@
         <version>2.0.0</version>
     </parent>
 
-    <artifactId>ch14-observability</artifactId>
+    <artifactId>ch15-observability</artifactId>
 
     <dependencies>
         <dependency>

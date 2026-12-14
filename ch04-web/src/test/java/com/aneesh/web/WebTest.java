@@ -35,6 +35,14 @@ class WebTest {
     }
 
     @Test
+    void replacingAMissingEventIs404() {
+        client.put().uri("/api/events/999")
+                .bodyValue(new Event(null, "Jazz", "Goa"))
+                .exchange()
+                .expectStatus().isNotFound();
+    }
+
+    @Test
     void functionalRouteReportsMissingEvents() {
         client.get().uri("/fn/events/404")
                 .exchange()

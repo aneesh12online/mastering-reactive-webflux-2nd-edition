@@ -28,13 +28,14 @@
         <module>ch04-web</module>
         <module>ch05-errors-versioning</module>
         <module>ch06-r2dbc</module>
-        <module>ch07-transactions</module>
-        <module>ch08-security</module>
-        <module>ch09-jwt</module>
-        <module>ch10-clients</module>
-        <module>ch11-resilience</module>
-        <module>ch12-realtime</module>
-        <module>ch14-observability</module>
+        <module>ch07-service</module>
+        <module>ch08-transactions</module>
+        <module>ch09-security</module>
+        <module>ch10-jwt</module>
+        <module>ch11-clients</module>
+        <module>ch12-resilience</module>
+        <module>ch13-realtime</module>
+        <module>ch15-observability</module>
         <module>seatflow</module>
     </modules>
 </project>

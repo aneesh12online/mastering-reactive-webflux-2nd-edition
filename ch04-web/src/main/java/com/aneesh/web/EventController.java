@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -49,6 +50,16 @@ public class EventController {
                 .map(e -> ResponseEntity
                         .created(URI.create("/api/events/" + e.id()))
                         .body(e));
+    }
+
+    @PutMapping("/{id}")
+    public Mono<ResponseEntity<Event>> replace(
+            @PathVariable long id, @RequestBody Event body) {
+        var next = new Event(id, body.name(), body.venue());
+        return store.findById(id)
+                .flatMap(old -> store.save(next))
+                .map(ResponseEntity::ok)
+                .defaultIfEmpty(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")

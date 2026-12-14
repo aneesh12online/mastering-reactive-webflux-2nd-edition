@@ -11,7 +11,7 @@
         <version>2.0.0</version>
     </parent>
 
-    <artifactId>ch08-security</artifactId>
+    <artifactId>ch09-security</artifactId>
 
     <dependencies>
         <dependency>
