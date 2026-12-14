@@ -3,5 +3,5 @@ target/
 *.iml
 .vscode/
 .env
-data/
+/data/
 *.log
