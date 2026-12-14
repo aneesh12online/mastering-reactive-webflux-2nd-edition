@@ -36,15 +36,17 @@ On Windows use `mvnw.cmd verify`.
 | `ch06-r2dbc` | 6. Data access with R2DBC |
 | `ch07-service` | 7. The service layer |
 | `ch08-transactions` | 8. Transactions and concurrency |
-| `ch09-security` | 9. Reactive Spring Security |
-| `ch10-jwt` | 10. JWT and authorization |
-| `ch11-clients` | 11. Calling other services |
-| `ch12-resilience` | 12. Resilience and backpressure |
-| `ch13-realtime` | 13. SSE, WebSockets and Sinks |
-| `ch15-observability` | 15. Observability and production |
+| `ch09-nosql` | 9. MongoDB and Redis |
+| `ch10-security` | 10. Reactive Spring Security |
+| `ch11-jwt` | 11. JWT and authorization |
+| `ch12-clients` | 12. Calling other services |
+| `ch13-resilience` | 13. Resilience and backpressure |
+| `ch14-realtime` | 14. SSE, WebSockets and Sinks |
+| `ch15-rsocket` | 15. RSocket |
+| `ch17-observability` | 17. Observability and production |
 | `seatflow` | The finished application |
 
-Chapter 14 (testing) draws on the tests inside all the modules.
+Chapter 16 (testing) draws on the tests inside all the modules.
 
 ## The SeatFlow application
 

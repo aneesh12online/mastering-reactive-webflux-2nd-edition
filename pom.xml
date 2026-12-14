@@ -30,12 +30,14 @@
         <module>ch06-r2dbc</module>
         <module>ch07-service</module>
         <module>ch08-transactions</module>
-        <module>ch09-security</module>
-        <module>ch10-jwt</module>
-        <module>ch11-clients</module>
-        <module>ch12-resilience</module>
-        <module>ch13-realtime</module>
-        <module>ch15-observability</module>
+        <module>ch09-nosql</module>
+        <module>ch10-security</module>
+        <module>ch11-jwt</module>
+        <module>ch12-clients</module>
+        <module>ch13-resilience</module>
+        <module>ch14-realtime</module>
+        <module>ch15-rsocket</module>
+        <module>ch17-observability</module>
         <module>seatflow</module>
     </modules>
 </project>
