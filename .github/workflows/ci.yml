@@ -20,3 +20,10 @@ jobs:
         run: |
           msg=$(grep -E '^\[ERROR\]|Caused by:' build.log | head -c 3500 | sed ':a;N;$!ba;s/\n/%0A/g')
           echo "::error title=build errors::$msg"
+      - name: Count the tests
+        if: success()
+        run: |
+          grep -ho "<testsuite [^>]*>" */target/surefire-reports/*.xml > suites.txt
+          total=$(grep -o ' tests="[0-9]*"' suites.txt | tr -dc '0-9\n' | paste -sd+ | bc)
+          skipped=$(grep -o ' skipped="[0-9]*"' suites.txt | tr -dc '0-9\n' | paste -sd+ | bc)
+          echo "::notice title=tests::total=$total skipped=$skipped"
