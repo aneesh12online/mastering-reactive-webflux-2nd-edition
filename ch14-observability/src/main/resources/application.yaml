@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: seatflow-observe
+  reactor:
+    context-propagation: auto
+
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  endpoint:
+    health:
+      show-details: never
+
+server:
+  shutdown: graceful
+  netty:
+    connection-timeout: 2s
+    idle-timeout: 60s

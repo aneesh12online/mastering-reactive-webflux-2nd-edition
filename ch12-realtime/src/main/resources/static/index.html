@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>SeatFlow live seats</title>
+<h1>Live seats</h1>
+<ul id="seats"></ul>
+<script>
+  const source = new EventSource("/api/seat-events");
+  source.addEventListener("seat", message => {
+    const event = JSON.parse(message.data);
+    const item = document.createElement("li");
+    item.textContent = event.seat + " is " + event.status;
+    document.getElementById("seats").prepend(item);
+  });
+</script>
+</html>

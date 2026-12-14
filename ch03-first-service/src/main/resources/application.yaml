@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: seatflow-first
+
+server:
+  port: 8080
+
+logging:
+  level:
+    reactor.netty.http.server: INFO

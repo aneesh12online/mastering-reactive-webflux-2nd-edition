@@ -1,0 +1,11 @@
+spring:
+  r2dbc:
+    url: r2dbc:h2:mem:///security?options=${h2.options}
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+
+h2:
+  options: DB_CLOSE_DELAY=-1;CASE_INSENSITIVE_IDENTIFIERS=TRUE

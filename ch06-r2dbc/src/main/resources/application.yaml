@@ -1,0 +1,27 @@
+# The default profile uses H2 in memory, so nothing to install.
+spring:
+  r2dbc:
+    url: r2dbc:h2:mem:///seatflow?options=DB_CLOSE_DELAY=-1;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    username: sa
+    password: ""
+  flyway:
+    url: jdbc:h2:mem:seatflow;DB_CLOSE_DELAY=-1;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    user: sa
+    password: ""
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/seatflow
+    username: seatflow
+    password: ${POSTGRES_PASSWORD}
+    pool:
+      initial-size: 5
+      max-size: 20
+  flyway:
+    url: jdbc:postgresql://localhost:5432/seatflow
+    user: seatflow
+    password: ${POSTGRES_PASSWORD}

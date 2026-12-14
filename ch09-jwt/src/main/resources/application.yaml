@@ -1,0 +1,4 @@
+seatflow:
+  jwt:
+    # Set SEATFLOW_JWT_SECRET in real deployments (32+ bytes).
+    secret: ${SEATFLOW_JWT_SECRET:dev-only-secret-change-me-32-bytes!}

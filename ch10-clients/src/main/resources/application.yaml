@@ -1,0 +1,10 @@
+payments:
+  base-url: http://localhost:9090
+
+spring:
+  http:
+    serviceclient:
+      payments:
+        base-url: ${payments.base-url}
+        connect-timeout: 1s
+        read-timeout: 2s

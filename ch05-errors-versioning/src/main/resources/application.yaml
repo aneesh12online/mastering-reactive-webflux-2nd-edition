@@ -1,0 +1,8 @@
+spring:
+  webflux:
+    problemdetails:
+      enabled: true
+    apiversion:
+      use:
+        header: API-Version
+      default: "1"
