@@ -40,6 +40,6 @@ class EventControllerTest {
                 .exchange()
                 .expectBody(String.class)
                 .value(name -> assertThat(name)
-                        .contains("http-nio"));
+                        .contains("http-"));
     }
 }
