@@ -29,11 +29,13 @@ public class PaymentGateway {
                 .bodyValue(new PaymentClient.Charge(bookingId, amount))
                 .retrieve()
                 .onStatus(HttpStatusCode::is4xxClientError,
-                        response -> Mono.error(
-                                new ResponseStatusException(
-                                        HttpStatus.UNPROCESSABLE_CONTENT,
-                                        "Payment refused")))
+                        response -> Mono.error(refused()))
                 .bodyToMono(Payment.class);
+    }
+
+    private static ResponseStatusException refused() {
+        return new ResponseStatusException(
+                HttpStatus.UNPROCESSABLE_CONTENT, "Payment refused");
     }
 
     /** Newline-delimited JSON, decoded as it arrives. */

@@ -30,7 +30,8 @@ public class ApiErrors extends ResponseEntityExceptionHandler {
 
     /** Adds the failing fields to the standard 400 response. */
     @Override
-    protected Mono<ResponseEntity<Object>> handleWebExchangeBindException(
+    protected Mono<ResponseEntity<Object>>
+            handleWebExchangeBindException(
             WebExchangeBindException ex, HttpHeaders headers,
             HttpStatusCode status, ServerWebExchange exchange) {
         var errors = ex.getFieldErrors().stream()
